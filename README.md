@@ -1,153 +1,56 @@
-<p align="center"><a href="#bugs-e-prs"><img src="https://img.shields.io/badge/%F0%9F%90%9E%20Bugs%20e%20PRs-leia%20antes%20de%20abrir-ef4444?style=for-the-badge" alt="Bugs e PRs: leia antes de abrir"></a></p>
-
-> [!IMPORTANT]
-> **Atualização de segurança (05/12/2026).** Se você baixou o Pulso antes e o `git pull` der erro, rode uma vez dentro da pasta:
-> ```
-> git fetch origin
-> git reset --hard origin/main
-> ```
-> Atenção: isso descarta alterações que você tenha feito no código. Depois disso o `git pull` volta a funcionar normalmente.
-
 <div align="center">
 
-<img src="docs/assets/pulsinho.png" width="112" alt="Pulsinho, o mascote do Pulso" />
+<img src="docs/assets/pulsinho.png" width="112" alt="ClinicPulse mascot" />
 
-# Pulso
+# ClinicPulse
 
-**Sistema para clínicas. Grátis, aberto e rodando no seu PC ou VPS.**
+**Clinic management software. Free, open source, and runs on your own PC or VPS.**
 
-Agenda com sinal no Pix, recepção com caixa, prontuário com corpo 3D, WhatsApp com IA, financeiro, CRM e o site da clínica no mesmo lugar, sem mensalidade.
+Scheduling with deposits, front desk with cash register, medical records with a 3D body map, AI-assisted WhatsApp, finance, CRM, and a public clinic website, all in one place and with no monthly fee.
 
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-22c55e?style=flat-square)](./LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](./LICENSE)
 [![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-3b82f6?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![React 19](https://img.shields.io/badge/react-19-4f46e5?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![Pix](https://img.shields.io/badge/Pix-QR%20na%20hora-32BCAD?style=flat-square&logo=pix&logoColor=white)](#recepção-e-caixa)
-[![Open source](https://img.shields.io/badge/open%20source-0800-1f56ff?style=flat-square)](#)
 
-<br />
-
-<a href="#instalação-rápida"><img src="https://img.shields.io/badge/%E2%AC%87%20Como%20instalar-1f56ff?style=for-the-badge" alt="Como instalar" height="44" /></a>
-&nbsp;
-<a href="https://x.com/mongarde_"><img src="https://img.shields.io/badge/Siga%20no%20X-000000?style=for-the-badge&logo=x&logoColor=white" alt="Seguir @mongarde_ no X" height="44" /></a>
-
-<br /><br />
-
-<img src="docs/post-x/pulso-x.jpg" alt="Pulso: sistema para clínicas, grátis e de código aberto" width="100%" />
+<a href="#quick-start"><img src="https://img.shields.io/badge/Quick%20start-1f56ff?style=for-the-badge" alt="Quick start" height="44" /></a>
 
 </div>
 
-## 🚧 Pedágio
+## About
 
-O Pulso é grátis. O pedágio não custa nada, só faz isso aqui antes de instalar:
+ClinicPulse is a local-first management system for private clinics and for clinics that bill Brazil's public health system (SUS). It combines a public website that books appointments on its own, a front desk, the doctor's office, and back-office management in a single application. Data is stored in a SQLite database on your own machine.
 
-- [ ] [Seguir o @mongarde_ no X](https://x.com/mongarde_)
-- [ ] [Visitar o deidegraca.com.br](https://deidegraca.com.br)
-- [ ] ⭐ Dar uma estrela aqui no Pulso
+Each team member sees only what belongs to their role: reception handles the queue, schedule, conversations, and cash register and never sees medical records; nursing does the intake; clinicians open the medical record; management sees everything.
 
-## Instalação rápida
+Note for international readers: the product is built for Brazil. It uses Pix (Brazil's instant payment system), WhatsApp, and Brazilian health data standards. Each of these is explained below where it first appears.
 
-**Mac ou Linux:**
+## Quick start
+
+Requirements: Node.js 22.13 or newer (the LTS release is recommended) and npm (included with Node).
+
+Mac or Linux:
 
 ```bash
-git clone https://github.com/matheusmongarde/pulse.git
-cd pulse
+git clone https://github.com/thelucasventurini/clinicpulse.git
+cd clinicpulse
 ./instalar.sh
 npm start
 ```
 
-**Windows (PowerShell):**
+Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/matheusmongarde/pulse.git
-cd pulse
+git clone https://github.com/thelucasventurini/clinicpulse.git
+cd clinicpulse
 powershell -ExecutionPolicy Bypass -File instalar.ps1
 npm start
 ```
 
-Abra <http://127.0.0.1:4320/admin> e crie a conta de quem manda na clínica. Precisa do Node.js 22.13 ou mais novo. Prefere Docker? Veja [Docker e Dokploy](#docker-e-dokploy).
+Then open <http://127.0.0.1:4320/admin> and create the account for the clinic owner. Prefer Docker? See [Docker and Dokploy](#docker-and-dokploy).
 
-Quer só dar uma olhada antes? Abra <http://127.0.0.1:4320/admin?demo> e entre na clínica de exemplo, cheia de pacientes, agenda e caixa de três meses. Também dá para ver como cada pessoa da equipe enxerga o sistema: `?demo=recepcao`, `?demo=enfermagem` ou `?demo=medico`.
+Want to look around first? Open <http://127.0.0.1:4320/admin?demo> to enter a sample clinic with patients, a schedule, and three months of cash register history. You can also see the system as each role sees it: `?demo=recepcao` (reception), `?demo=enfermagem` (nursing), or `?demo=medico` (physician).
 
-## Atualizações
-
-- **05/12/2026 · LGPD.** Termos de uso e aviso de privacidade (com link no agendamento, na triagem e no login), **Baixar dados** e **Remover** na ficha do paciente (quem já foi atendido é arquivado e o prontuário fica guardado 20 anos) e consentimento da triagem que não vem mais marcado.
-- **05/12/2026 · Correção de segurança, atualize.** ⚠️ O agendamento pelo site não mexe mais na ficha de quem já é paciente (antes, quem sabia o telefone trocava o nome e via CPF, alergias e remédios no link da triagem). A triagem agora só **soma** alergias e remédios, nunca apaga. A recepção não recebe dado clínico nem na resposta de quando salva a ficha. Os links que vão para o paciente usam o endereço da clínica, não o que vem no pedido (configure `PULSO_PUBLIC_URL` no servidor). Só o dono cria ou tira alguém da gestão. E a **TV da recepção agora abre com um código**: clique em **TV** no painel e use o endereço que aparece (termina em `?k=...`) no aparelho da recepção.
-- **05/12/2026 · Primeira versão. 🫀** O Pulso sai do forno: agenda com sinal no Pix, recepção que recebe no Pix (QR na hora), no dinheiro (com troco) ou no cartão e fecha o caixa do dia, fila com chamada na TV por voz, prontuário com CID-10, SIGTAP e corpo 3D com zoom onde você aponta, WhatsApp com IA, financeiro, CRM, relatórios, contratos, Radar SUS e o site da clínica. Vem muito mais por aí.
-
-## Sobre
-
-Sistema de gestão para clínicas particulares e credenciadas ao SUS. Junta o site que agenda sozinho, a recepção, o consultório e a gestão numa aplicação local, com dados em SQLite na sua máquina.
-
-> Cada pessoa da equipe vê só o que é dela, no espírito do PEC: a recepção cuida de fila, agenda, conversas e caixa e **nunca vê prontuário**; a enfermagem faz a escuta; quem atende abre o prontuário; a gestão vê tudo.
-
-## O que o sistema reúne
-
-- **Site da clínica e agendamento:** página pronta com fotos, serviços e horários livres. O paciente marca sozinho e paga o sinal no Pix; horário ocupado é recusado.
-- **Agenda Blindada:** dia e semana, encaixes, bloqueios, confirmação e reagendamento pelo link do paciente.
-- **Recepção e caixa:** fila do dia, chegada, Pix com QR e copia e cola gerado na hora, dinheiro com troco, cartão, e o caixa de hoje separado por forma de pagamento.
-- **Fila e TV:** chamada na TV da recepção com voz em português, sala de espera ao vivo e prioridade por risco. A TV abre com um código secreto no link: clique em **TV** no painel e use esse endereço no aparelho.
-- **Prontuário:** evolução com CID-10 (15.615) e SIGTAP (5.572), problemas do paciente, exames, anexos, impressão A4 e mapa do corpo em 3D.
-- **Conversas no WhatsApp:** todas as conversas da clínica num lugar, setores, e uma IA que responde, triagem e passa para a equipe em assunto de saúde.
-- **CRM e recuperação:** funil Kanban, orçamentos parados, faltas e retornos vencidos com mensagem pronta.
-- **Financeiro:** quanto entrou, quanto sobrou, repasse por profissional, recibo A4 e cobrança Pix.
-- **Relatórios e contratos:** números do mês, pacotes com parcelas e sessões, convênios com teto.
-- **Radar SUS:** base oficial DATASUS/SIGTAP, preço SUS de cada serviço e mudanças da tabela mês a mês.
-- **Agência e API:** clone uma clínica de exemplo, chaves de API e webhooks para n8n, ZapFlow e afins.
-
-## Telas
-
-| | |
-| --- | --- |
-| ![Raio-X do dia](docs/raiox-hormozi.png) | ![Recepção recebendo no Pix](docs/recepcao-pix.png) |
-| **Raio-X do dia:** caixa garantido, dinheiro em risco e a fila do que fazer agora. | **Recepção:** Pix com QR na hora, dinheiro com troco e o caixa de hoje. |
-| ![Prontuário com corpo 3D](docs/prontuario-3d.png) | ![Agenda](docs/agenda.png) |
-| **Prontuário:** problemas, evolução e o corpo 3D para marcar onde dói. | **Agenda Blindada:** sala de espera, sinal no Pix e encaixes. |
-| ![Conversas](docs/conversas.png) | ![Financeiro](docs/financeiro.png) |
-| **Conversas:** WhatsApp da clínica por setor, com IA. | **Financeiro:** recebido, sobra do mês e repasse. |
-| ![CRM](docs/crm-kanban.png) | ![Site da clínica](docs/landing.png) |
-| **CRM Kanban:** do lead do site ao paciente fiel. | **Site da clínica:** agenda sozinho, com sinal no Pix. |
-| ![Relatórios](docs/relatorios.png) | ![TV da recepção](docs/modo-tv.png) |
-| **Relatórios:** atendimentos, faltas e receita do mês. | **TV da recepção:** chama o paciente por voz. |
-
-## Recepção e caixa
-
-A recepcionista recebe direto na fila do dia, em **Atendimentos**. Todo paciente com valor em aberto tem o botão **Receber**, já com o que falta pagar (preço menos o sinal do site).
-
-| Forma | Como funciona |
-| --- | --- |
-| **Pix** | O Pulso gera o QR e o copia e cola na hora, com a chave Pix da clínica e o valor certo. O paciente paga, cai direto na conta da clínica, e a recepção confirma em **Pix caiu, confirmar**. Se ele pagar a chave sem o QR, é só escolher Pix e confirmar. |
-| **Dinheiro** | Informe quanto o paciente entregou e o Pulso mostra o troco. |
-| **Débito ou crédito** | Passou na maquininha, confirma. |
-
-Ao lado da fila fica o **Caixa de hoje**: o total do dia e quanto entrou em dinheiro, Pix, débito e crédito. O dinheiro é o que tem que estar na gaveta no fim do dia. Relatórios, despesas e repasse ficam com a gestão.
-
-A chave Pix da clínica é cadastrada pela gestão em **Estúdio do Site**. Sem ela, o botão de gerar QR avisa o que falta.
-
-## Tecnologias
-
-- **Interface:** React 19, TypeScript, Vite, three.js (corpo 3D) e lucide-react.
-- **Servidor:** Node.js, Express 5 e módulos ES.
-- **Persistência:** SQLite local (`node:sqlite`), com as tabelas criadas e atualizadas pelo próprio servidor.
-- **Integrações:** Pix EMVCo com QR, WhatsApp, provedores de IA com chave própria, base DATASUS/SIGTAP, webhooks e API v1.
-
-## Requisitos
-
-- Node.js 22.13 ou superior (recomendado: a versão LTS).
-- npm (vem junto com o Node).
-- Para WhatsApp, IA e outras integrações, as contas e chaves de cada serviço, configuradas dentro do Pulso.
-
-## Instalação e execução
-
-Com o instalador (instala as dependências e gera a interface):
-
-```bash
-git clone https://github.com/matheusmongarde/pulse.git
-cd pulse
-./instalar.sh        # no Windows: powershell -ExecutionPolicy Bypass -File instalar.ps1
-npm start
-```
-
-Ou na mão:
+You can also install by hand:
 
 ```bash
 npm ci
@@ -155,148 +58,188 @@ npm run build
 npm start
 ```
 
-Abra <http://127.0.0.1:4320>. O site da clínica fica na raiz e o painel em `/admin`.
+The clinic website is served at the root (http://127.0.0.1:4320) and the admin panel at `/admin`.
 
-### Docker e Dokploy
+## What is included
 
-O repositório tem um `Dockerfile`.
+- **Clinic website and online booking:** a ready-made page with photos, services, and open time slots. Patients book on their own and pay a deposit through Pix. Occupied slots are refused.
+- **Protected schedule:** day and week views, walk-in slots, blocked time, confirmation, and rescheduling through a patient link.
+- **Reception and cash register:** the day's queue, check-in, Pix with a QR code generated on the spot, cash with change calculation, card payments, and a daily register split by payment method.
+- **Queue and waiting-room TV:** patients are called on the reception TV with a Portuguese voice announcement, with a live waiting room and risk-based priority. The TV opens with a secret code in its link.
+- **Medical records:** clinical notes with ICD-10 diagnosis codes (CID-10, 15,615 entries) and the SIGTAP procedure table (5,572 entries), problem list, exams, attachments, A4 printing, and a 3D body map.
+- **WhatsApp conversations:** every clinic conversation in one place, organized by department, with an AI assistant that answers, runs intake, and hands off to staff on health topics.
+- **CRM and recovery:** Kanban sales funnel, stalled quotes, missed appointments, and overdue returns with ready-made messages.
+- **Finance:** money in, money left, payouts per professional, A4 receipts, and Pix charges.
+- **Reports and contracts:** monthly numbers, session packages with installments, and insurance plans with spending caps.
+- **SUS radar:** official DATASUS and SIGTAP data, the SUS price for each service, and month-by-month changes to the table.
+- **Agency mode and API:** clone a sample clinic, API keys, and webhooks for tools such as n8n.
+
+## Screens
+
+| | |
+| --- | --- |
+| ![Daily overview](docs/raiox-hormozi.png) | ![Reception taking a Pix payment](docs/recepcao-pix.png) |
+| **Daily overview:** guaranteed cash, money at risk, and the queue of what to do now. | **Reception:** Pix with an instant QR code, cash with change, and today's register. |
+| ![Medical record with 3D body](docs/prontuario-3d.png) | ![Schedule](docs/agenda.png) |
+| **Medical record:** problems, clinical notes, and a 3D body to mark where it hurts. | **Protected schedule:** waiting room, Pix deposit, and walk-in slots. |
+| ![Conversations](docs/conversas.png) | ![Finance](docs/financeiro.png) |
+| **Conversations:** the clinic's WhatsApp by department, with AI. | **Finance:** received, monthly surplus, and payouts. |
+| ![CRM](docs/crm-kanban.png) | ![Clinic website](docs/landing.png) |
+| **CRM Kanban:** from website lead to loyal patient. | **Clinic website:** books on its own, with a Pix deposit. |
+| ![Reports](docs/relatorios.png) | ![Reception TV](docs/modo-tv.png) |
+| **Reports:** appointments, no-shows, and monthly revenue. | **Reception TV:** calls the patient by voice. |
+
+## Reception and cash register
+
+The receptionist takes payment straight from the day's queue, under Appointments. Every patient with an open balance has a Receive button already filled with the amount due (the price minus the website deposit).
+
+| Method | How it works |
+| --- | --- |
+| **Pix** | ClinicPulse generates the QR code and the copy-and-paste code instantly, using the clinic's Pix key and the exact amount. The patient pays, the money lands directly in the clinic's account, and reception confirms with "Pix received, confirm". If the patient pays the key without the QR code, just choose Pix and confirm. |
+| **Cash** | Enter how much the patient handed over and ClinicPulse shows the change. |
+| **Debit or credit** | Once the card machine approves it, confirm. |
+
+Next to the queue is Today's register: the day's total and how much came in by cash, Pix, debit, and credit. Cash is what should be in the drawer at the end of the day. Reports, expenses, and payouts stay with management.
+
+The clinic's Pix key is set by management in the Site Studio. Without it, the QR button tells you what is missing.
+
+## Tech stack
+
+- **Interface:** React 19, TypeScript, Vite, three.js (3D body), and lucide-react.
+- **Server:** Node.js, Express 5, and ES modules.
+- **Storage:** local SQLite (`node:sqlite`), with tables created and migrated by the server itself.
+- **Integrations:** Pix (EMV QR standard), WhatsApp, AI providers using your own keys, DATASUS and SIGTAP data, webhooks, and a v1 API.
+
+## Docker and Dokploy
+
+The repository includes a `Dockerfile`.
 
 ```bash
-docker build -t pulso .
-docker run -d --name pulso --restart unless-stopped -p 4320:4320 -v pulso-data:/app/data pulso
+docker build -t clinicpulse .
+docker run -d --name clinicpulse --restart unless-stopped -p 4320:4320 -v clinicpulse-data:/app/data clinicpulse
 ```
 
-Abra <http://127.0.0.1:4320/admin>. Para parar e iniciar de novo: `docker stop pulso` e `docker start pulso`. Os dados continuam no volume `pulso-data`.
+Open <http://127.0.0.1:4320/admin>. To stop and start it again, use `docker stop clinicpulse` and `docker start clinicpulse`. Your data stays in the `clinicpulse-data` volume.
 
-**No Dokploy:** crie um serviço do tipo **Application**, escolha **GitHub** como fonte e informe `https://github.com/matheusmongarde/pulse`. O Dokploy acha o `Dockerfile` sozinho. Coloque a porta do container `4320`, ligue um domínio com HTTPS pelo proxy da plataforma e adicione um volume persistente com destino **`/app/data`**.
+On Dokploy: create a service of type Application, choose GitHub as the source, and enter `https://github.com/thelucasventurini/clinicpulse`. Dokploy finds the `Dockerfile` on its own. Set the container port to `4320`, attach a domain with HTTPS through the platform's proxy, and add a persistent volume with destination `/app/data`.
 
-- **`/app/data` é obrigatório:** é ali que ficam o banco, a chave de criptografia, a sessão do WhatsApp, fotos, exames e anexos. Sem o volume, tudo some a cada deploy.
-- **Crie sua conta logo depois do deploy.** Em produção, a primeira conta pede o **código de instalação** que aparece no log do servidor ao iniciar (ou o valor de `PULSO_SETUP_TOKEN`).
-- Faça backup de `/app/data` antes de atualizar. Para atualizar, faça o redeploy mantendo o mesmo volume.
+- **`/app/data` is required.** It holds the database, the encryption key, the WhatsApp session, photos, exams, and attachments. Without the volume, everything is lost on every deploy.
+- **Create your account right after deploying.** In production, the first account asks for the install code printed in the server log at startup (or the value of `PULSO_SETUP_TOKEN`).
+- Back up `/app/data` before updating. To update, redeploy while keeping the same volume.
 
-### Num servidor (VPS), use um domínio com HTTPS
+### Running on a server (VPS) with HTTPS
 
-Coloque um proxy com HTTPS na frente: o do Dokploy ou Coolify, Caddy (`seu-dominio { reverse_proxy 127.0.0.1:4320 }`) ou Nginx com Let's Encrypt. Se o proxy estiver em outra máquina, informe-o em `PULSO_TRUST_PROXY`. Com `NODE_ENV=production` o Pulso desliga a demonstração, fecha o CORS e passa a pedir o código de instalação.
+Put an HTTPS proxy in front: the one from Dokploy or Coolify, Caddy (`your-domain { reverse_proxy 127.0.0.1:4320 }`), or Nginx with Let's Encrypt. If the proxy runs on another machine, declare it in `PULSO_TRUST_PROXY`. With `NODE_ENV=production`, ClinicPulse turns the demo off, closes CORS, and asks for the install code.
 
-| Variável | Para quê |
+The environment variables keep their original `PULSO_` prefix.
+
+| Variable | Purpose |
 | --- | --- |
-| `PORT` / `HOST` | Porta (padrão `4320`) e endereço (padrão `127.0.0.1`; no Docker, `0.0.0.0`). |
-| `NODE_ENV=production` | Modo produção: sem demo, CORS fechado e código de instalação. |
-| `PULSO_SETUP_TOKEN` | Código de instalação fixo (senão um aleatório sai no log). |
-| `PULSO_PUBLIC_URL` | Endereço da clínica na internet (ex.: `https://pulso.suaclinica.com.br`). É ele que vai nos links de confirmação, triagem e Pix. Sem ela, o Pulso usa o endereço por onde a equipe entrou no painel. |
-| `PULSO_TRUST_PROXY` | Proxy reverso confiável (ex.: `1`, `loopback`, `10.0.0.0/8`). |
-| `PULSO_DEMO=1` ou `0` | Liga ou desliga a clínica de demonstração. |
+| `PORT` / `HOST` | Port (default `4320`) and address (default `127.0.0.1`; in Docker, `0.0.0.0`). |
+| `NODE_ENV=production` | Production mode: no demo, closed CORS, and install code required. |
+| `PULSO_SETUP_TOKEN` | Fixed install code (otherwise a random one is printed in the log). |
+| `PULSO_PUBLIC_URL` | The clinic's public address (for example `https://clinic.example.com`). It is used in confirmation, intake, and Pix links. Without it, ClinicPulse uses the address the team used to open the panel. |
+| `PULSO_TRUST_PROXY` | Trusted reverse proxy (for example `1`, `loopback`, `10.0.0.0/8`). |
+| `PULSO_DEMO=1` or `0` | Turns the demo clinic on or off. |
 
-### Desenvolvimento
+### Development
 
-Em um terminal, o servidor:
+In one terminal, run the server:
 
 ```bash
 npm start
 ```
 
-Em outro, o Vite:
+In another, run Vite:
 
 ```bash
 npm run dev
 ```
 
-## Primeiro acesso
+## First login
 
-Na primeira vez que abre o painel, o Pulso pede a conta de quem manda na clínica e depois guia o primeiro acesso, passo a passo:
+The first time you open the panel, ClinicPulse asks for the clinic owner's account and then walks you through setup step by step:
 
-1. **Clínica:** nome, especialidade, WhatsApp e endereço.
-2. **Horário:** dias e horas de atendimento.
-3. **Equipe:** se você também atende e quem mais atende.
-4. **Serviços:** o que a clínica oferece e quanto custa.
-5. **Pagamento:** chave Pix e se cobra sinal no agendamento.
+1. **Clinic:** name, specialty, WhatsApp number, and address.
+2. **Hours:** days and times of service.
+3. **Team:** whether you also see patients and who else does.
+4. **Services:** what the clinic offers and its prices.
+5. **Payment:** Pix key and whether to charge a deposit when booking.
 
-Dá para pular e voltar depois. Recepção, enfermagem e profissionais entram com o acesso que a gestão der para cada um.
+You can skip steps and come back later. Reception, nursing, and clinicians sign in with the access that management gives each of them.
 
-### Esqueceu a senha?
+### Forgot the password?
 
-No computador ou servidor onde o Pulso roda, na pasta do projeto:
+On the computer or server where ClinicPulse runs, from the project folder:
 
 ```bash
-node scripts/usuario.mjs --email voce@clinica.com --senha 'SenhaNovaForte!2026'
+node scripts/usuario.mjs --email you@clinic.com --senha 'NewStrongPassword!2026'
 ```
 
-No Docker: `docker exec -it pulso node scripts/usuario.mjs --email voce@clinica.com --senha '...'`.
+With Docker: `docker exec -it clinicpulse node scripts/usuario.mjs --email you@clinic.com --senha '...'`. The `--senha` flag is the password ("senha" is Portuguese for password).
 
-## Comandos disponíveis
+## Available commands
 
-| Comando | Uso |
+| Command | Use |
 | --- | --- |
-| `npm run dev` | Inicia a interface Vite para desenvolvimento. |
-| `npm run build` | Gera a interface de produção em `dist/`. |
-| `npm run typecheck` | Verifica os tipos TypeScript sem emitir arquivos. |
-| `npm start` | Inicia o servidor Express e serve a aplicação. |
-| `npm test` | Roda a bateria de testes: Pix, agenda, fila, recepção e caixa, prontuário, SUS, IA e segurança. |
+| `npm run dev` | Starts the Vite interface for development. |
+| `npm run build` | Builds the production interface into `dist/`. |
+| `npm run typecheck` | Checks TypeScript types without emitting files. |
+| `npm start` | Starts the Express server and serves the application. |
+| `npm test` | Runs the test suite: Pix, schedule, queue, reception and register, medical records, SUS, AI, and security. |
 
-## Estrutura do projeto
+## Project structure
 
 ```text
-server/                 API, SQLite, regras de negócio e integrações
-server/fila.mjs         Fila do dia, recepção, caixa, exames e tarefas
-server/pix.mjs          Pix EMVCo (payload, CRC16 e QR)
-server/datasus.mjs      Base DATASUS/SIGTAP e diferenças do mês
-server/whatsapp.mjs     WhatsApp e conversas
-server/ai.mjs           IA das conversas e do consultório
-src/                    Aplicação React e telas
-public/anatomia/        Modelo 3D do corpo
-scripts/                Testes e utilitários (usuário, dados de exemplo)
-docs/                   Documentação e prints
-data/                   Banco local, chaves e arquivos (nunca vai para o git)
+server/ API, SQLite, business rules, and integrations
+server/fila.mjs Daily queue, reception, register, exams, and tasks
+server/pix.mjs Pix EMV payload, CRC16, and QR code
+server/datasus.mjs DATASUS and SIGTAP data and monthly differences
+server/whatsapp.mjs WhatsApp and conversations
+server/ai.mjs AI for conversations and the doctor's office
+src/ React application and screens
+public/anatomia/ 3D body model
+scripts/ Tests and utilities (users, sample data)
+docs/ Documentation and screenshots
+data/ Local database, keys, and files (never committed to git)
 ```
 
-## Dados e segurança
+## Data and security
 
-- O banco e os arquivos da clínica ficam em `data/`. Faça backup dessa pasta antes de atualizar ou migrar.
-- **Não publique nem inclua `data/`, bancos SQLite, chaves, tokens ou sessões do WhatsApp em commits, pacotes ou prints.** Perder a chave local impede ler os segredos que já estavam cifrados.
-- A recepção nunca recebe dado clínico: o servidor corta o prontuário antes de responder, não só a tela.
-- Senhas com scrypt, sessão HttpOnly, proteção contra força bruta e CSRF, CORS fechado, webhooks que não alcançam a rede interna e chaves de API limitadas.
-- O banco **não é criptografado inteiro** (só senhas, chaves e tokens são). Use disco criptografado no servidor (FileVault, BitLocker, LUKS ou o volume criptografado do seu provedor) e backup criptografado.
+- The clinic's database and files live in `data/`. Back that folder up before updating or migrating.
+- **Never publish or commit `data/`, SQLite databases, keys, tokens, or WhatsApp sessions, and keep them out of packages and screenshots.** Losing the local key makes already-encrypted secrets unreadable.
+- Reception never receives clinical data: the server strips the medical record before responding, not just the screen.
+- Passwords use scrypt, sessions are HttpOnly, and there is brute-force and CSRF protection, closed CORS, webhooks that cannot reach the internal network, and limited API keys.
+- The database is **not fully encrypted** (only passwords, keys, and tokens are). Use an encrypted disk on the server (FileVault, BitLocker, LUKS, or your provider's encrypted volume) and encrypted backups.
 
-## LGPD, termos e privacidade
+## Privacy and legal (LGPD)
 
-Dados de saúde são **dados sensíveis** pela LGPD. A clínica que instala o Pulso é a controladora deles. O que o Pulso já faz por ela:
+LGPD (Lei Geral de Proteção de Dados) is Brazil's data protection law, similar in spirit to GDPR. Health data is sensitive data under LGPD, and the clinic that installs ClinicPulse is its data controller. What ClinicPulse already does for the clinic:
 
-- **Aviso de privacidade pronto** para o paciente, em [`/privacidade.html`](./POLITICA-DE-PRIVACIDADE.md), com link no agendamento, na triagem e no login. Troque os campos entre colchetes pelos dados da sua clínica.
-- **[Termos de uso](./TERMOS-DE-USO.md)** do software, em `/termos-de-uso.html`.
-- **Cópia dos dados (art. 18):** na ficha do paciente, a gestão clica em **Baixar dados** e recebe um arquivo com cadastro, consultas, prontuário, exames, pagamentos e conversas.
-- **Saída do cadastro:** **Remover** na ficha. Quem já foi atendido é **arquivado** (some das listas e do CRM, e o prontuário fica guardado 20 anos, como manda a Lei 13.787/2018). Quem nunca foi atendido é apagado de verdade.
-- **Consentimento sem caixa marcada:** na triagem o paciente marca sozinho que leu o aviso.
-- **Registro de acessos:** login, exportação, remoção e mudanças sensíveis ficam no registro de auditoria.
-- **Cada um vê o seu:** recepção sem prontuário, TV só com primeiro nome e inicial, link de triagem secreto.
+- **Ready-made privacy notice** for the patient, linked from booking, intake, and login. See [POLITICA-DE-PRIVACIDADE.md](./POLITICA-DE-PRIVACIDADE.md) and replace the bracketed fields with your clinic's details.
+- **[Terms of use](./TERMOS-DE-USO.md)** for the software.
+- **Copy of the data (art. 18):** on the patient record, management clicks Download data and receives a file with registration, visits, medical record, exams, payments, and conversations.
+- **Leaving the registry:** Remove on the patient record. Patients who were already seen are archived (they disappear from lists and the CRM, and the medical record is kept for 20 years, as Brazilian Law 13.787/2018 requires). Patients who were never seen are deleted for good.
+- **Consent without a pre-checked box:** at intake the patient ticks the box themselves to confirm they read the notice.
+- **Access log:** logins, exports, removals, and sensitive changes are kept in an audit log.
+- **Everyone sees their own:** reception sees no medical records, the TV shows only first name and initial, and the intake link is secret.
 
-## Documentação relacionada
+## Documentation
 
-- [Visão do produto](./docs/VISAO-DO-PRODUTO.md)
-- [Módulos e telas](./docs/MODULOS-E-TELAS.md)
-- [Arquitetura e API](./docs/ARQUITETURA-E-API.md)
-- [DATASUS e SUS](./docs/DATASUS-E-SUS.md)
-- [Guia de design](./DESIGN.md)
-- [Termos de uso](./TERMOS-DE-USO.md)
-- [Aviso de privacidade](./POLITICA-DE-PRIVACIDADE.md)
+- [Product overview](./docs/VISAO-DO-PRODUTO.md)
+- [Modules and screens](./docs/MODULOS-E-TELAS.md)
+- [Architecture and API](./docs/ARQUITETURA-E-API.md)
+- [DATASUS and SUS](./docs/DATASUS-E-SUS.md)
+- [Design guide](./DESIGN.md)
+- [Terms of use](./TERMOS-DE-USO.md)
+- [Privacy notice](./POLITICA-DE-PRIVACIDADE.md)
 
-## Projeto
+## Credits
 
-Pulso é desenvolvido por [Matheus Mongarde](https://github.com/matheusmongarde).
+- Mascot made with [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) (MIT).
+- 3D body model: *Écorché*, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (see `public/anatomia`).
+- SIGTAP, ICD-10, and municipality tables: public data from DATASUS and IBGE.
 
-### Créditos
+## Support and issues
 
-- Mascote feito com o [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) (MIT).
-- Modelo 3D do corpo: *Écorché*, licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (veja `public/anatomia`).
-- Tabelas SIGTAP, CID-10 e municípios: dados públicos do DATASUS e do IBGE.
-
-## Bugs e PRs
-
-**Este projeto é de vocês.** O código está inteiro aqui, de graça. Baixe, modifique, adapte para o seu cliente, venda, monte sua empresa em cima dele e vá ganhar dinheiro. Sério, fique à vontade: foi para isso que ele foi aberto.
-
-**Não aceitamos Pull Requests.** 🙏 Não é falta de humildade: PR foge do escopo do projeto e atrapalha o desenvolvimento local. Quer algo diferente? Faça um fork e deixe do seu jeito. Os Pull Requests estão desligados neste repositório.
-
-**Achou um bug ou um problema?** Abra uma [issue](../../issues) contando o que aconteceu e como reproduzir. A gente vai ter o maior prazer do mundo em corrigir. 💙
-
-**Não colocamos empresas comerciais nos nossos projetos.** Todas as funções são grátis, 0800, para todo mundo. Integração, patrocínio ou serviço pago de terceiro não entra, nem por PR nem por issue.
-
-**Bots abrindo PR e issue automática:** economizem seus tokens. Vão ser fechados sem leitura. 😄
+Found a bug or a problem? Open an [issue](../../issues) describing what happened and how to reproduce it. If you like the project, a star on the repository helps others find it.
