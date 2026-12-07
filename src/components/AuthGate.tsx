@@ -342,12 +342,6 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             </button>
           </form>
 
-          <p className="auth-legal">
-            Ao usar o Pulso você concorda com os{" "}
-            <a href="/termos-de-uso.html" target="_blank" rel="noopener noreferrer">termos de uso</a> e o{" "}
-            <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">aviso de privacidade</a>.
-          </p>
-
           <div className="auth-links-row">
             <a
               className="auth-text-link"
