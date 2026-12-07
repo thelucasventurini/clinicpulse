@@ -212,12 +212,10 @@ data/ Local database, keys, and files (never committed to git)
 - Passwords use scrypt, sessions are HttpOnly, and there is brute-force and CSRF protection, closed CORS, webhooks that cannot reach the internal network, and limited API keys.
 - The database is **not fully encrypted** (only passwords, keys, and tokens are). Use an encrypted disk on the server (FileVault, BitLocker, LUKS, or your provider's encrypted volume) and encrypted backups.
 
-## Privacy and legal (LGPD)
+## Privacy features (LGPD)
 
 LGPD (Lei Geral de Proteção de Dados) is Brazil's data protection law, similar in spirit to GDPR. Health data is sensitive data under LGPD, and the clinic that installs ClinicPulse is its data controller. What ClinicPulse already does for the clinic:
 
-- **Ready-made privacy notice** for the patient, linked from booking, intake, and login. See [POLITICA-DE-PRIVACIDADE.md](./POLITICA-DE-PRIVACIDADE.md) and replace the bracketed fields with your clinic's details.
-- **[Terms of use](./TERMOS-DE-USO.md)** for the software.
 - **Copy of the data (art. 18):** on the patient record, management clicks Download data and receives a file with registration, visits, medical record, exams, payments, and conversations.
 - **Leaving the registry:** Remove on the patient record. Patients who were already seen are archived (they disappear from lists and the CRM, and the medical record is kept for 20 years, as Brazilian Law 13.787/2018 requires). Patients who were never seen are deleted for good.
 - **Consent without a pre-checked box:** at intake the patient ticks the box themselves to confirm they read the notice.
@@ -231,8 +229,6 @@ LGPD (Lei Geral de Proteção de Dados) is Brazil's data protection law, similar
 - [Architecture and API](./docs/ARQUITETURA-E-API.md)
 - [DATASUS and SUS](./docs/DATASUS-E-SUS.md)
 - [Design guide](./DESIGN.md)
-- [Terms of use](./TERMOS-DE-USO.md)
-- [Privacy notice](./POLITICA-DE-PRIVACIDADE.md)
 
 ## Credits
 
