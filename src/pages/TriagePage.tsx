@@ -630,8 +630,7 @@ export const TriagePage: React.FC<TriagePageProps> = ({ token }) => {
               <span style={{ fontSize: "var(--fs-sm)", lineHeight: 1.45 }}>
                 <strong>Privacidade (LGPD):</strong> estes dados ficam com a equipe de{" "}
                 <strong>{clinic.name}</strong> e servem só para o meu atendimento e o meu
-                prontuário. Não são vendidos nem usados para propaganda. Li o{" "}
-                <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">aviso de privacidade</a>.
+                prontuário. Não são vendidos nem usados para propaganda.
               </span>
             </label>
 
