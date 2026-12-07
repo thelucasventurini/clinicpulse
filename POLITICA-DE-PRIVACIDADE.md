@@ -1,65 +1,65 @@
-# Aviso de Privacidade
+# Privacy Notice
 
-Última atualização: 5 de dezembro de 2026
+Last updated: December 5, 2026
 
-Este aviso explica como a clínica que te atende usa os seus dados quando você marca uma consulta, preenche a triagem ou é atendido. A clínica usa o **Pulso**, um sistema de código aberto que roda nos computadores dela. Quem fez o Pulso **não recebe nem vê** os seus dados.
+This notice explains how the clinic that treats you uses your data when you book an appointment, fill in the intake form, or receive care. The clinic uses **ClinicPulse**, an open-source system that runs on the clinic's own computers. The people who made ClinicPulse **do not receive or see** your data.
 
-> **Para a clínica:** este é um modelo. Troque os campos entre colchetes, como [nome da clínica] e [contato], pelos seus dados e revise com o seu advogado. A versão que o paciente vê fica em `public/privacidade.html`.
+> **For the clinic:** this is a template. Replace the bracketed fields, such as [clinic name] and [contact], with your own details and have it reviewed by your lawyer. The version the patient sees lives in `public/privacidade.html`.
 
-## 1. Quem cuida dos seus dados
+## 1. Who looks after your data
 
-A **clínica onde você agendou** ([nome da clínica], [CNPJ], [endereço]) é a *controladora* dos seus dados, pela LGPD (Lei 13.709/2018). Para falar sobre privacidade: [e-mail ou telefone do encarregado].
+**The clinic where you booked** ([clinic name], [tax ID (CNPJ)], [address]) is the *controller* of your data under LGPD (Brazil's General Data Protection Law, Law 13.709/2018). To talk about privacy: [email or phone of the data protection contact].
 
-## 2. Que dados a clínica guarda
+## 2. What data the clinic keeps
 
-- **Cadastro:** nome, telefone, e-mail, CPF e data de nascimento.
-- **Saúde:** queixa, triagem, alergias, remédios, tipo sanguíneo, prontuário, exames, anexos e o que o profissional registrar no atendimento.
-- **Agenda e pagamento:** horários marcados, presença, valores e forma de pagamento.
-- **Conversas:** mensagens trocadas com a clínica pelo WhatsApp, quando você usa esse canal.
+- **Registration:** name, phone, email, CPF (Brazilian taxpayer ID), and date of birth.
+- **Health:** complaint, intake answers, allergies, medications, blood type, medical record, exams, attachments, and whatever the professional records during care.
+- **Schedule and payment:** booked times, attendance, amounts, and payment method.
+- **Conversations:** messages exchanged with the clinic on WhatsApp, when you use that channel.
 
-## 3. Para que
+## 3. What for
 
-- marcar, confirmar e lembrar a sua consulta;
-- fazer o seu atendimento e manter o seu prontuário;
-- cobrar e emitir recibo;
-- cumprir obrigações legais, como a guarda do prontuário.
+- to book, confirm, and remind you of your appointment;
+- to provide your care and keep your medical record;
+- to charge you and issue a receipt;
+- to meet legal obligations, such as keeping the medical record.
 
-A base legal é a **tutela da saúde** e a **execução do atendimento** que você pediu (LGPD, art. 7 e art. 11), além do **cumprimento de obrigação legal**. Mensagens de propaganda só com o seu consentimento, que você pode retirar quando quiser.
+The legal basis is the **protection of health** and the **performance of the care** you requested (LGPD, arts. 7 and 11), plus **compliance with a legal obligation**. Marketing messages are sent only with your consent, which you can withdraw at any time.
 
-## 4. Com quem os dados são compartilhados
+## 4. Who the data is shared with
 
-A clínica **não vende** os seus dados. Eles podem passar por:
+The clinic **does not sell** your data. It may pass through:
 
-- **WhatsApp (Meta)**, quando você conversa com a clínica por lá;
-- **provedor de inteligência artificial**, se a clínica ligar o atendimento automático no WhatsApp (ela pode usar um modelo que roda nos próprios computadores, sem enviar nada para fora);
-- **seu banco e o banco da clínica**, no pagamento por Pix;
-- **convênio, laboratório ou outro profissional**, quando for preciso para o seu atendimento ou quando você pedir.
+- **WhatsApp (Meta)**, when you talk to the clinic there;
+- **an artificial intelligence provider**, if the clinic turns on automatic replies on WhatsApp (the clinic can instead use a model that runs on its own computers, sending nothing outside);
+- **your bank and the clinic's bank**, when you pay by Pix (Brazil's instant payment system);
+- **an insurance plan, laboratory, or another professional**, when needed for your care or when you ask.
 
-## 5. Quem da clínica vê o quê
+## 5. Who at the clinic sees what
 
-A recepção vê cadastro, agenda e pagamento, **mas não vê o prontuário**. Enfermagem e profissionais de saúde veem o que precisam para te atender. Tudo o que é feito fica registrado: quem, o quê e quando.
+Reception sees registration, schedule, and payment, **but not the medical record**. Nurses and health professionals see what they need to treat you. Everything that is done is logged: who, what, and when.
 
-## 6. Por quanto tempo
+## 6. For how long
 
-- **Prontuário:** no mínimo 20 anos depois do último registro (Lei 13.787/2018).
-- **Demais dados:** enquanto você for paciente e pelo prazo que a lei exigir (fiscal, por exemplo). Se você nunca foi atendido e pedir para sair, os dados são apagados.
+- **Medical record:** at least 20 years after the last entry (Law 13.787/2018).
+- **Other data:** while you are a patient and for as long as the law requires (tax rules, for example). If you were never seen and ask to leave, your data is deleted.
 
-## 7. Seus direitos
+## 7. Your rights
 
-Você pode pedir à clínica, a qualquer momento (LGPD, art. 18):
+You can ask the clinic at any time (LGPD, art. 18) for:
 
-- confirmação de que ela tem dados seus e **uma cópia deles** (a clínica gera o arquivo no Pulso);
-- **correção** de dado errado ou desatualizado;
-- **saída do cadastro**: se você já foi atendido, a ficha é arquivada e o prontuário fica guardado pelo prazo da lei; o resto deixa de ser usado;
-- saber com quem os dados foram compartilhados;
-- retirar o consentimento para mensagens de propaganda.
+- confirmation that it holds data about you and **a copy of it** (the clinic generates the file in ClinicPulse);
+- **correction** of wrong or outdated data;
+- **removal from the registry**: if you have already been seen, your record is archived and the medical record is kept for the period the law requires; the rest stops being used;
+- information about who the data was shared with;
+- withdrawal of your consent to marketing messages.
 
-Se a clínica não resolver, você pode reclamar à **ANPD** (Autoridade Nacional de Proteção de Dados), em [gov.br/anpd](https://www.gov.br/anpd).
+If the clinic does not resolve your request, you can complain to the **ANPD** (Brazil's National Data Protection Authority) at [gov.br/anpd](https://www.gov.br/anpd).
 
-## 8. Segurança
+## 8. Security
 
-Senhas e chaves ficam criptografadas, o acesso é separado por função, o link da sua triagem é secreto e a TV da recepção mostra só o seu primeiro nome com a inicial do sobrenome.
+Passwords and keys are encrypted, access is separated by role, your intake link is secret, and the reception TV shows only your first name with the initial of your surname.
 
 ---
 
-*Modelo para projetos de código aberto. Não substitui orientação jurídica.*
+*Template for open-source projects. Does not replace legal advice.*
